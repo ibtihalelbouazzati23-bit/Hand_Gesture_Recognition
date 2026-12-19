@@ -245,13 +245,14 @@ Une nouvelle calibration de l'arrière-plan peut être nécessaire lorsque les c
 
 ## 14. Accès au dataset et aux modèles
 
-Le dataset et les modèles entraînés ne sont pas inclus dans ce dépôt GitHub.
+Le dataset et les modèles entraînés sont disponibles dans un dossier Google Drive privé.
 
-Le dataset peut être constitué à nouveau à l'aide du script `collect_data.py`.
+[Accéder au dataset et aux modèles](https://drive.google.com/drive/folders/1VPDC8XXpy6TTsfXHeM3-uohgisPX7tud?usp=drive_link)
 
-Les modèles peuvent être générés après la création du dataset, en exécutant les scripts `features.py` et `train.py`.
+L'accès est limité aux personnes autorisées. Le dossier contient :
 
-Les fichiers générés sont sauvegardés dans les dossiers `dataset/` et `models/`, qui sont exclus du suivi Git à l'aide du fichier `.gitignore`.
+- Le dataset des cinq gestes.
+- Les quatre modèles entraînés (M1, M2, M3 et M4).
 
 ## 15. Conclusion
 
