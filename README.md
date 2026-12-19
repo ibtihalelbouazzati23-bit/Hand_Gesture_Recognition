@@ -1,10 +1,8 @@
-
-
 # Hand Gesture Recognition
 
 ## 1. Présentation du projet
 
-Ce projet consiste à développer un système de reconnaissance des gestes de la main en temps réel à l'aide d'une webcam et des techniques de vision artificielle.
+Ce projet consiste à développer un système de reconnaissance des gestes de la main en temps réel à l'aide d'une webcam et des techniques classiques de vision artificielle et de Machine Learning.
 
 Le système reconnaît cinq gestes et associe chaque geste à une commande. Il permet également de détecter l'absence de la main dans la région d'intérêt (ROI).
 
@@ -94,6 +92,7 @@ Hand_Gesture_Recognition/
 ├── train.py
 ├── evaluate.py
 ├── app.py
+├── check_dataset.py
 │
 ├── dataset/
 ├── models/
@@ -113,19 +112,24 @@ Hand_Gesture_Recognition/
 - `train.py` : entraîne les quatre modèles de classification.
 - `evaluate.py` : évalue et compare les performances des modèles.
 - `app.py` : exécute la reconnaissance des gestes en temps réel.
+- `check_dataset.py` : vérifie l'organisation et le nombre d'images du dataset.
 - `dataset/` : contient les images collectées.
 - `models/` : contient les modèles entraînés sauvegardés.
 - `results/` : contient les résultats de l'évaluation et les données de caractéristiques.
-- `screenshots/` : destiné aux captures d'écran du projet.
+- `screenshots/` : contient les captures d'écran illustrant les gestes reconnus et l'absence de main.
+
+**Remarque :** Les dossiers `dataset/` et `models/` ne sont pas inclus dans le dépôt GitHub.
 
 ## 8. Prérequis
 
-Pour exécuter le projet, il faut disposer de :
+Pour exécuter l'application de reconnaissance en temps réel, il faut disposer de :
 
 - Python installé.
 - Une webcam fonctionnelle.
-- Les fichiers du dataset pour refaire l'entraînement.
-- Le modèle M4 sauvegardé pour lancer directement la reconnaissance en temps réel.
+- Les dépendances du projet installées à partir de `requirements.txt`.
+- Le modèle M4 sauvegardé dans `models/M4_hog_svm.pkl`.
+
+Pour reconstruire le projet depuis le début, il faut également constituer le dataset à l'aide de `collect_data.py`, puis extraire les caractéristiques et entraîner les modèles.
 
 ## 9. Installation
 
@@ -149,7 +153,23 @@ pip install -r requirements.txt
 
 ## 10. Exécution du projet
 
-### Extraction des caractéristiques
+### 10.1. Vérification du dataset
+
+```bash
+python check_dataset.py
+```
+
+Cette commande permet de vérifier l'organisation du dataset et le nombre d'images disponibles pour chaque geste et chaque participant.
+
+### 10.2. Collecte des images
+
+```bash
+python collect_data.py
+```
+
+Ce script permet de collecter les silhouettes normalisées des cinq gestes pour les différents participants.
+
+### 10.3. Extraction des caractéristiques
 
 ```bash
 python features.py
@@ -157,7 +177,7 @@ python features.py
 
 Cette étape permet de construire les matrices de caractéristiques Raw Pixels et HOG à partir du dataset.
 
-### Entraînement des modèles
+### 10.4. Entraînement des modèles
 
 ```bash
 python train.py
@@ -165,7 +185,7 @@ python train.py
 
 Cette étape entraîne les quatre configurations de classification et sauvegarde les modèles dans le dossier `models/`.
 
-### Évaluation des modèles
+### 10.5. Évaluation des modèles
 
 ```bash
 python evaluate.py
@@ -173,7 +193,7 @@ python evaluate.py
 
 Cette étape permet de comparer les performances des modèles sur le participant réservé au test.
 
-### Lancement de la reconnaissance en temps réel
+### 10.6. Lancement de la reconnaissance en temps réel
 
 ```bash
 python app.py
@@ -208,6 +228,8 @@ Elle affiche notamment :
 
 En l'absence de main, le système affiche « Aucune main » sans effectuer de prédiction par le classificateur.
 
+Les captures d'écran des cinq gestes et de l'absence de main sont disponibles dans le dossier `screenshots/`.
+
 ## 13. Limites
 
 Les performances du système peuvent varier selon plusieurs facteurs :
@@ -223,15 +245,16 @@ Une nouvelle calibration de l'arrière-plan peut être nécessaire lorsque les c
 
 ## 14. Accès au dataset et aux modèles
 
-Le dataset et les modèles entraînés ne sont pas inclus dans le dépôt Git.
+Le dataset et les modèles entraînés ne sont pas inclus dans ce dépôt GitHub.
 
-Ils sont accessibles via un lien privé :
+Le dataset peut être constitué à nouveau à l'aide du script `collect_data.py`.
 
-**Lien d'accès :** [Ajouter le lien privé vers le dataset et les modèles]
+Les modèles peuvent être générés après la création du dataset, en exécutant les scripts `features.py` et `train.py`.
+
+Les fichiers générés sont sauvegardés dans les dossiers `dataset/` et `models/`, qui sont exclus du suivi Git à l'aide du fichier `.gitignore`.
 
 ## 15. Conclusion
 
 Ce projet met en œuvre une chaîne complète de vision artificielle pour la reconnaissance des gestes de la main en temps réel, depuis l'acquisition vidéo jusqu'à la classification et l'association des gestes aux commandes.
 
 La comparaison des quatre configurations a permis de sélectionner le modèle HOG + SVM, qui a obtenu les meilleures performances sur les données de test.
-
